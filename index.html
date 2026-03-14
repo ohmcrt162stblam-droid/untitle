@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SonicReflex - Audio & Aim Training</title>
+    <style>
+        /* ตั้งค่าพื้นฐาน & Dark Theme */
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #121212;
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* ส่วนหัวของเว็บ (Header) */
+        header {
+            text-align: center;
+            margin-top: 30px;
+        }
+        header h1 {
+            color: #00ffcc; /* สีฟ้า Neon สะดุดตา */
+            margin-bottom: 5px;
+            letter-spacing: 2px;
+        }
+        .btn-start {
+            padding: 12px 30px;
+            background: #ff4655; /* สีแดงแบบสายแข่ง */
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 15px;
+            transition: 0.2s;
+        }
+        .btn-start:hover {
+            background: #ff6b77;
+            transform: scale(1.05);
+        }
+
+        /* ลานประลอง (The Arena) - ทำเป็นวงกลมคล้ายเรดาร์ */
+        .arena {
+            position: relative;
+            width: 320px;
+            height: 320px;
+            margin: 40px auto;
+            background-color: #1e1e1e;
+            border-radius: 50%; 
+            border: 2px solid #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 0 20px rgba(0, 255, 204, 0.1);
+        }
+
+        /* จุดยืนของผู้เล่นตรงกลาง (Crosshair) */
+        .crosshair {
+            width: 15px;
+            height: 15px;
+            background-color: #ff4655;
+            border-radius: 50%;
+        }
+
+        /* ปุ่มทิศทางทั้ง 4 (Directional Buttons) */
+        .btn-dir {
+            position: absolute;
+            background-color: #2a2a2a;
+            color: #888;
+            border: 2px solid #444;
+            padding: 15px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.2s;
+        }
+        .btn-dir:hover {
+            background-color: #00ffcc;
+            color: #121212;
+            border-color: #00ffcc;
+        }
+
+        /* จัดตำแหน่งปุ่มให้อยู่ขอบเรดาร์ */
+        .top { top: 10px; }
+        .bottom { bottom: 10px; }
+        .left { left: 10px; }
+        .right { right: 10px; }
+
+        /* แผงสถิติ (Dashboard) */
+        .dashboard {
+            display: flex;
+            gap: 40px;
+            background-color: #1e1e1e;
+            padding: 20px 40px;
+            border-radius: 12px;
+            border: 1px solid #333;
+        }
+        .stat {
+            text-align: center;
+            font-size: 14px;
+            color: #aaa;
+        }
+        .stat span {
+            display: block;
+            font-size: 28px;
+            color: #00ffcc;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🎧 SonicReflex</h1>
+        <p>Hear the unseen, react the fastest.</p>
+        <button class="btn-start">START TRAINING</button>
+    </header>
+
+    <div class="arena">
+        <button class="btn-dir top">W (หน้า)</button>
+        <button class="btn-dir left">A (ซ้าย)</button>
+        <div class="crosshair"></div>
+        <button class="btn-dir right">D (ขวา)</button>
+        <button class="btn-dir bottom">S (หลัง)</button>
+    </div>
+
+    <div class="dashboard">
+        <div class="stat">
+            Reaction Time
+            <span>0 ms</span>
+        </div>
+        <div class="stat">
+            Accuracy
+            <span>0%</span>
+        </div>
+    </div>
+
+</body>
+</html>
+
